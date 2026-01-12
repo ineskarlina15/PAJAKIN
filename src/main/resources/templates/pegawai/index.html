@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pegawai - Pajakin</title>
+    <link rel="stylesheet" th:href="@{/css/tpegawai.css}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a th:href="@{/dashboard}">PAJAKIN</a>
+            </div>
+
+            <div class="nav-menu">
+                <a th:href="@{/dashboard}">
+                    <span class="material-symbols-outlined">home</span> Beranda
+                </a>
+                <a th:href="@{/pegawai}" class="active">
+                    <span class="material-symbols-outlined">groups</span> Pegawai
+                </a>
+                <a th:href="@{/laporan}">
+                    <span class="material-symbols-outlined">description</span> Laporan
+                </a>
+                <a href="javascript:void(0)" onclick="handleGlobalHitung()">
+                    <span class="material-symbols-outlined">calculate</span> Hitung Pajakin
+                </a>
+                <a th:href="@{/profile}">
+                    <span class="material-symbols-outlined">account_circle</span> Profil
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <form class="search-form" th:action="@{/pegawai}" method="get">
+                    <input type="text" name="keyword" placeholder="Cari Pegawai...">
+                    <button type="submit">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+
+                <a th:href="@{/login}" class="btn-logout">
+                    <span class="material-symbols-outlined">logout</span> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <article class="header-text">
+                <h1>Pegawai</h1>
+                <p>Kelola data karyawan dan komponen gaji untuk perhitungan PPh 21.</p>
+            </article>
+            <nav class="header-actions">
+                <a th:href="@{/pegawai/tambah}" class="btn-add">
+                    <span class="material-symbols-outlined">person_add</span> Tambah Pegawai
+                </a>
+            </nav>
+        </section>
+
+        <section class="table-section">
+            <article class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No. Pegawai</th>
+                            <th>Nama</th>
+                            <th>PTKP</th>
+                            <th>Gaji Pokok</th>
+                            <th>Tunjangan</th>
+                            <th class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${pegawaiList}">
+                            <td th:text="${p.noPegawai}"></td>
+                            <td th:text="${p.nama}" class="fw-bold"></td>
+                            <td th:text="${p.statusPtkp}"></td>
+                            <td th:text="${#numbers.formatCurrency(p.gajiPokok)}"></td>
+                            <td th:text="${#numbers.formatCurrency(p.tunjangan)}"></td>
+                            <td class="action-cell">
+                                <a th:href="@{/pegawai/edit/{id}(id=${p.id})}" class="btn-icon edit" title="Edit Data">
+                                    <span class="material-symbols-outlined">edit</span>
+                                </a>
+                                <a th:href="@{/pegawai/hapus/{id}(id=${p.id})}" class="btn-icon hapus"
+                                    onclick="return confirm('Apakah anda yakin ingin menghapus nama pegawai ini?')">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(pegawaiList)}">
+                            <td colspan="6" class="empty-state">
+                                <span class="material-symbols-outlined">group_off</span>
+                                <p>Belum ada data pegawai. Silakan tambah data baru.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Pajakin System. All Rights Reserved by neys.</p>
+            <p>Aplikasi Perhitungan PPh 21 Berdasarkan Ketentuan Perpajakan Indonesia.</p>
+        </div>
+    </footer>
+
+    <dialog id="pajakModal" class="pajak-dialog">
+        <header class="modal-header">
+            <h3>Hitung PPh 21</h3>
+            <p>Silakan pilih pegawai dan periode.</p>
+        </header>
+
+        <section class="modal-body">
+            <form id="formHitungPajak" method="GET" onsubmit="return prosesHitungPajak(this)">
+                <fieldset class="form-fieldset">
+                    <div class="form-group">
+                        <label for="pegawaiSelect">Nama Pegawai</label>
+                        <select id="pegawaiSelect" name="pegawaiId" required style="width: 100%; padding: 8px;">
+                            <option value="">-- Pilih Pegawai --</option>
+                            <option th:each="p : ${pegawaiList}" th:value="${p.id}" th:text="${p.nama}"></option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bulan">Bulan</label>
+                        <select name="bulan" id="bulan" required>
+                            <option value="Januari">Januari</option>
+                            <option value="Februari">Februari</option>
+                            <option value="Maret">Maret</option>
+                            <option value="April">April</option>
+                            <option value="Mei">Mei</option>
+                            <option value="Juni">Juni</option>
+                            <option value="Juli">Juli</option>
+                            <option value="Agustus">Agustus</option>
+                            <option value="September">September</option>
+                            <option value="Oktober">Oktober</option>
+                            <option value="November">November</option>
+                            <option value="Desember">Desember</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tahun">Tahun</label>
+                        <input type="number" name="tahun" id="tahun" value="2025" required>
+                    </div>
+                </fieldset>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="tutupModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Hitung Sekarang</button>
+                </footer>
+            </form>
+        </section>
+    </dialog>
+    <script th:src="@{/js/pph21-modal.js}"></script>
+</body>
+
+</html>

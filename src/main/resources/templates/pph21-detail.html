@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slip Rincian PPh 21 - Pajakin</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/pph21.css}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a th:href="@{/dashboard}">PAJAKIN</a>
+            </div>
+
+            <div class="nav-menu">
+                <a th:href="@{/dashboard}">
+                    <span class="material-symbols-outlined">home</span> Beranda
+                </a>
+                <a th:href="@{/pegawai}">
+                    <span class="material-symbols-outlined">groups</span> Pegawai
+                </a>
+                <a th:href="@{/laporan}">
+                    <span class="material-symbols-outlined">description</span> Laporan
+                </a>
+                <a href="javascript:void(0)" onclick="handleGlobalHitung()" class="active">
+                    <span class="material-symbols-outlined">calculate</span> Hitung Pajakin
+                </a>
+                <a th:href="@{/profile}">
+                    <span class="material-symbols-outlined">account_circle</span> Profil
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <form class="search-form" th:action="@{/pegawai}" method="get">
+                    <input type="text" name="keyword" placeholder="Cari Pegawai...">
+                    <button type="submit">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+
+                <a th:href="@{/login}" class="btn-logout">
+                    <span class="material-symbols-outlined">logout</span> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-detail">
+        <aside class="thp-summary no-print"
+            style="margin-bottom: 25px; padding: 25px; background: #1a73e8; color: white; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h4 style="margin: 0; opacity: 0.9; font-weight: 400;">Gaji Sesungguhnya (Take Home Pay)</h4>
+                <p style="margin: 5px 0 0 0; font-size: 0.9rem;">Total yang diterima setelah potong PPh 21</p>
+            </div>
+            <h2 style="margin: 0; font-size: 2.5rem;"
+                th:text="'Rp ' + ${#numbers.formatDecimal(rincian.gajiPokok + rincian.tunjangan - rincian.pph21Bulanan, 0, 'POINT', 0, 'COMMA')}">
+            </h2>
+        </aside>
+
+        <section class="summary-section no-print">
+            <article class="info-card">
+                <span class="material-symbols-outlined icon-blue">person</span>
+                <div class="card-text">
+                    <small>Nama Karyawan</small>
+                    <p th:text="${rincian.nama}"></p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <span class="material-symbols-outlined icon-green">calendar_month</span>
+                <div class="card-text">
+                    <small>Bulan Pajak</small>
+                    <p th:text="${rincian.bulan} + ' ' + ${rincian.tahun}"></p>
+                </div>
+            </article>
+
+            <article class="info-card">
+                <span class="material-symbols-outlined icon-red">payments</span>
+                <div class="card-text">
+                    <small>Potongan PPh 21</small>
+                    <p th:text="'Rp ' + ${#numbers.formatDecimal(rincian.pph21Bulanan, 0, 'POINT', 0, 'COMMA')}"></p>
+                </div>
+            </article>
+        </section>
+
+        <article class="slip-container">
+            <section class="section-bruto">
+                <div class="row"><span>Gaji Pokok</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.gajiPokok, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row"><span>Tunjangan-Tunjangan</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.tunjangan, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+
+                <p class="label-bold">Ditambah yang dibayarkan pemberi kerja:</p>
+                <div class="row indent"><span>Premi JKK (Sesuai Risiko Kelompok)</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.jkk, 0, 'POINT', 0, 'COMMA')}"></span></div>
+                <div class="row indent"><span>Premi JKM (0.30% x Gaji Pokok)</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.jkm, 0, 'POINT', 0, 'COMMA')}"></span></div>
+                <div class="row indent">
+                    <span th:text="${#strings.startsWith(rincian.ptkp_status, 'K')} ? 'Premi JPK (6% (Berkeluarga) x Gaji Pokok)' : 'Premi JPK (3% (Belum Berkeluarga) x Gaji Pokok)'"></span>
+                    <span th:text="'Rp ' + ${#numbers.formatDecimal(rincian.jpk, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+
+                <div class="row footer-section">
+                    <span>Total Penghasilan bruto perbulan</span>
+                    <span th:text="'Rp ' + ${#numbers.formatDecimal(rincian.bruto, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+            </section>
+
+            <header class="header-dikurang">Dikurang</header>
+            <section class="section-neto">
+                <div class="row">
+                    <span
+                        th:text="'Biaya Jabatan (5% x Rp' + ${#numbers.formatDecimal(rincian.bruto, 0, 'POINT', 0, 'COMMA')} + ')'"></span>
+                    <span
+                        th:text="'Rp (' + ${#numbers.formatDecimal(rincian.biayaJabatan, 0, 'POINT', 0, 'COMMA')} + ')'"></span>
+                </div>
+                <div class="row bg-red">
+                    <span>Iuran JHT (2% x Gaji Pokok)</span>
+                    <span th:text="'Rp (' + ${#numbers.formatDecimal(rincian.jht, 0, 'POINT', 0, 'COMMA')} + ')'"></span>
+                </div>
+                <div class="row bg-red">
+                    <span>Iuran Pensiun yang Dibayar Pegawai</span>
+                    <span th:text="'Rp (' + ${#numbers.formatDecimal(rincian.iuranPensiun, 0, 'POINT', 0, 'COMMA')} + ')'"></span>
+                </div>
+                <div class="row footer-section"><span>Penghasilan neto sebulan</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.bruto - rincian.totalPengurang, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row"><span>Penghasilan neto setahun x 12</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal((rincian.bruto - rincian.totalPengurang) * 12, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row" th:if="${#strings.startsWith(rincian.ptkp_status, 'K/I')}">
+                    <span style="color: #d32f2f; font-weight: bold;">Ditambah Penghasilan Neto Istri Setahun</span>
+                    <span th:text="'Rp ' + ${#numbers.formatDecimal(rincian.gajiIstri, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+            </section>
+
+            <header class="header-dikurang">Dikurang</header>
+            <section class="section-ptkp">
+                <p class="label-bold" th:text="'PTKP: Status ' + ${rincian.ptkp_status}"></p>
+                <div class="row indent"><span>Wajib Pajak (WP)</span><span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.ptkpWP, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${rincian.ptkpKawin > 0}"><span>Kawin</span><span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.ptkpKawin, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${#strings.startsWith(rincian.ptkp_status, 'K/I')}">
+                    <span>Istri Bekerja (Penghasilan Digabung)</span> 
+                    <span>Rp 54,000,000</span>
+                </div>
+                <div class="row indent" th:if="${rincian.ptkpTanggungan > 0}">
+                    <span th:text="'Tanggungan (' + ${rincian.jumlahTanggungan} + ' x Rp 4,500,000)'"></span>
+                    <span th:text="'Rp ' + ${#numbers.formatDecimal(rincian.ptkpTanggungan, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row total-line"><span></span> <span class="border-top"
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.ptkp_nilai, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+            </section>
+
+            <section class="section-pkp">
+                <div class="row bg-red footer-section"><span>Penghasilan Kena Pajak (PKP)</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.pkp, 0, 'POINT', 0, 'COMMA')}"></span></div>
+
+                <div class="row"><span>Pajak Terutang (Pasal 17):</span></div>
+                <div class="row indent" th:if="${rincian.l1_val > 0}"><span
+                        th:text="'5% X Rp ' + ${#numbers.formatDecimal(rincian.l1_val, 0, 'POINT', 0, 'COMMA')}"></span>
+                    <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.l1_val * 0.05, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${rincian.l2_val > 0}"><span
+                        th:text="'15% X Rp ' + ${#numbers.formatDecimal(rincian.l2_val, 0, 'POINT', 0, 'COMMA')}"></span>
+                    <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.l2_val * 0.15, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${rincian.l3_val > 0}"><span
+                        th:text="'25% X Rp ' + ${#numbers.formatDecimal(rincian.l3_val, 0, 'POINT', 0, 'COMMA')}"></span>
+                    <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.l3_val * 0.25, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${rincian.l4_val > 0}"><span
+                        th:text="'30% X Rp ' + ${#numbers.formatDecimal(rincian.l4_val, 0, 'POINT', 0, 'COMMA')}"></span>
+                    <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.l4_val * 0.30, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+                <div class="row indent" th:if="${rincian.l5_val > 0}"><span
+                        th:text="'35% X Rp ' + ${#numbers.formatDecimal(rincian.l5_val, 0, 'POINT', 0, 'COMMA')}"></span>
+                    <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.l5_val * 0.35, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+
+                <div class="row total-line"><span>Total PPh 21 Setahun (Normal)</span> <span class="border-top"
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.pajakNormalSetahun, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>
+
+                <article class="npwp-penalty-box" th:if="${!rincian.punyaNpwp}">
+                    <div class="row"><span th:text="${rincian.nama} + ' tidak memiliki NPWP'"></span></div>
+                    <div class="row">
+                        <span
+                            th:text="'PPh pasal 21 setahun = 120% X Rp' + ${#numbers.formatDecimal(rincian.pajakNormalSetahun, 0, 'POINT', 0, 'COMMA')}"></span>
+                        <span
+                            th:text="'Rp ' + ${#numbers.formatDecimal(rincian.pajakFinalSetahun, 0, 'POINT', 0, 'COMMA')}"></span>
+                    </div>
+                </article>
+
+                <div class="row bg-red footer-section"><span>PPh pasal 21 dipotong per bulan</span> <span
+                        th:text="'Rp ' + ${#numbers.formatDecimal(rincian.pph21Bulanan, 0, 'POINT', 0, 'COMMA')}"></span>
+                </div>  
+            </section>
+
+            <nav class="action-bar no-print">
+                <button onclick="window.print()" class="btn-print">Cetak Slip Pajak</button>
+                <a th:href="@{/pegawai}" class="btn-link">Kembali</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer th:replace="~{dashboard :: footer}"></footer>
+    <script th:src="@{/js/pph21-modal.js}"></script>
+</body>
+
+</html>

@@ -1,0 +1,549 @@
+/* register-gaji.css - Styling khusus untuk halaman Register Gaji Pajakin */
+
+/* ===== VARIABLES & RESET ===== */
+:root {
+    --primary-blue: #1e40af;
+    --blue-dark: #1e3a8a;
+    --blue-medium: #3b82f6;
+    --blue-light: #60a5fa;
+    --blue-very-light: #dbeafe;
+    --blue-pale: #eff6ff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgba(30, 58, 138, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(30, 58, 138, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(30, 58, 138, 0.1);
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+}
+
+/* ===== TABS NAVIGATION ===== */
+.laporan-tabs {
+    display: flex;
+    gap: 2px;
+    background-color: var(--blue-very-light);
+    border-radius: var(--border-radius);
+    padding: 4px;
+    margin-bottom: 24px;
+    border: 1px solid var(--blue-light);
+}
+
+.laporan-tabs a {
+    flex: 1;
+    padding: 12px 16px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--gray-700);
+    font-weight: 500;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.laporan-tabs a:hover {
+    background-color: var(--blue-light);
+    color: var(--white);
+}
+
+.laporan-tabs .tab-active {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* ===== FILTER SECTION ===== */
+.filter-section {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--blue-light);
+    margin-bottom: 24px;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-weight: 500;
+    color: var(--gray-700);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.filter-form select {
+    padding: 10px 12px;
+    border: 1px solid var(--blue-light);
+    border-radius: var(--border-radius);
+    background-color: var(--white);
+    font-size: 14px;
+    color: var(--gray-700);
+    min-width: 140px;
+    transition: all 0.2s ease;
+}
+
+.filter-form select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+.btn-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filter:hover {
+    background-color: var(--blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===== HEADER SECTION ===== */
+.jurnal-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--blue-light);
+}
+
+.header-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 8px;
+}
+
+.header-content p {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 600px;
+}
+
+/* ===== ACTION GROUP ===== */
+.action-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Secondary Button */
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: var(--blue-medium);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-blue);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Primary Button */
+.btn-primary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    background-color: var(--blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== REGISTER TABLE ===== */
+.jurnal-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    margin-bottom: 32px;
+    border: 1px solid var(--blue-light);
+    position: relative;
+}
+
+/* Container untuk tabel yang bisa discroll */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll di mobile */
+    border-radius: var(--border-radius-lg);
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--blue-light) var(--blue-very-light);
+}
+
+/* Scrollbar styling untuk Chrome/Safari */
+.table-responsive::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: var(--blue-very-light);
+    border-radius: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--blue-light);
+    border-radius: 5px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-medium);
+}
+
+/* Tabel utama */
+.register-table {
+    width: 100%;
+    min-width: 1400px; /* Minimum width agar semua kolom muat */
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+/* Table Header */
+.register-table thead {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--blue-dark) 100%);
+    color: var(--white);
+}
+
+.register-table th {
+    padding: 16px 12px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Column Group Headers */
+.column-perusahaan {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.column-karyawan {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.highlight-potongan {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Table Body */
+.register-table tbody tr {
+    border-bottom: 1px solid var(--blue-very-light);
+    transition: background-color 0.2s ease;
+}
+
+.register-table tbody tr:nth-child(even) {
+    background-color: var(--blue-pale);
+}
+
+.register-table tbody tr:hover {
+    background-color: var(--blue-very-light);
+}
+
+.register-table td {
+    padding: 14px 12px;
+    border: 1px solid var(--blue-very-light);
+    color: var(--gray-700);
+    vertical-align: middle;
+}
+
+/* Column Alignment */
+.register-table .text-center {
+    text-align: center;
+}
+
+.register-table .text-right {
+    text-align: right;
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+}
+
+/* Highlight Cells */
+.cell-bold {
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.highlight-beban {
+    background-color: rgba(30, 64, 175, 0.08);
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+.highlight-potongan {
+    background-color: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.highlight-thp {
+    background-color: rgba(5, 150, 105, 0.08);
+    color: #059669;
+    font-weight: 700;
+}
+
+/* Footer Total */
+.footer-total {
+    background-color: var(--blue-pale);
+    border-top: 2px solid var(--blue-medium);
+}
+
+.footer-total tr {
+    background-color: var(--blue-very-light);
+}
+
+.footer-total td {
+    padding: 18px 12px;
+    font-weight: 600;
+    color: var(--gray-800);
+    border-top: 2px solid var(--blue-medium);
+}
+
+/* ===== RINGKASAN SEKSI ===== */
+.ringkasan-seksi {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.kartu-liabilitas {
+    background-color: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 24px;
+    border: 1px solid var(--blue-light);
+    max-width: 400px;
+    margin-left: auto;
+}
+
+.judul-kartu {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--blue-light);
+}
+
+.baris-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--blue-very-light);
+}
+
+.baris-info span:first-child {
+    color: var(--gray-700);
+    font-size: 14px;
+}
+
+.nilai-angka {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 15px;
+}
+
+.baris-total-akhir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-top: 8px;
+    border-top: 2px solid var(--blue-light);
+}
+
+.baris-total-akhir span:first-child {
+    color: var(--gray-800);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.nilai-total {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 16px;
+}
+
+.keterangan-kecil {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-top: 16px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+    .jurnal-main {
+        padding: 16px;
+    }
+    
+    .jurnal-header-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .action-group {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .filter-form select {
+        flex: 1;
+    }
+    
+    .kartu-liabilitas {
+        max-width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .laporan-tabs {
+        flex-direction: column;
+    }
+    
+    .header-content h1 {
+        font-size: 24px;
+    }
+    
+    .header-content p {
+        font-size: 14px;
+    }
+    
+    .action-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-secondary, .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .register-table {
+        font-size: 13px;
+    }
+    
+    .register-table th,
+    .register-table td {
+        padding: 12px 10px;
+    }
+    
+    .register-table th {
+        font-size: 11px;
+    }
+}
+
+/* Hide in print */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .jurnal-main {
+        padding: 0;
+    }
+    
+    body {
+        background-color: white;
+    }
+    
+    .table-responsive {
+        overflow-x: visible;
+        width: 100%;
+    }
+    
+    .register-table {
+        font-size: 10px;
+        min-width: 100%;
+        width: 100%;
+        page-break-inside: avoid;
+    }
+    
+    .register-table th,
+    .register-table td {
+        padding: 8px 6px;
+    }
+    
+    .register-table th {
+        font-size: 9px;
+    }
+    
+    /* Force landscape untuk tabel lebar */
+    @page {
+        size: landscape;
+        margin: 0.5cm;
+    }
+}

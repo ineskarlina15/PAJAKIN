@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Pajakin</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a th:href="@{/dashboard}">PAJAKIN</a>
+            </div>
+
+            <div class="nav-menu">
+                <a th:href="@{/dashboard}" class="active">
+                    <span class="material-symbols-outlined">home</span> Beranda
+                </a>
+                <a th:href="@{/pegawai}">
+                    <span class="material-symbols-outlined">groups</span> Pegawai
+                </a>
+                <a th:href="@{/laporan}">
+                    <span class="material-symbols-outlined">description</span> Laporan
+                </a>
+                <a href="javascript:void(0)" onclick="handleGlobalHitung()">
+                    <span class="material-symbols-outlined">calculate</span> Hitung Pajakin
+                </a>
+                <a th:href="@{/profile}">
+                    <span class="material-symbols-outlined">account_circle</span> Profil
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <form class="search-form" th:action="@{/pegawai}" method="get">
+                    <input type="text" name="keyword" placeholder="Cari Pegawai...">
+                    <button type="submit">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+
+                <a th:href="@{/login}" class="btn-logout">
+                    <span class="material-symbols-outlined">logout</span> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <article class="slider-container">
+                <div class="slide fade"><img th:src="@{/image/tax1.jpeg}" alt="Slider 1"></div>
+                <div class="slide fade"><img th:src="@{/image/tax2.jpeg}" alt="Slider 2"></div>
+                <div class="slide fade"><img th:src="@{/image/tax3.jpeg}" alt="Slider 3"></div>
+            </article>
+
+            <div class="hero-overlay">
+                <h1 class="brand-name">PAJAKIN</h1>
+                <p class="slogan-text">Solusi Cerdas Pengelolaan Pajak Penghasilan (PPh) 21 Anda!</p>
+                <small class="slogan-sub">Cepat, Akurat, dan Terintegrasi</small>
+            </div>
+        </section>
+
+        <section class="quick-stats">
+            <div class="stat-item">
+                <span class="material-symbols-outlined">groups</span>
+                <div class="stat-info">
+                    <h3 th:text="${totalPegawai != null ? totalPegawai : '0'}">120</h3>
+                    <p>Total Pegawai</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="material-symbols-outlined">payments</span>
+                <div class="stat-info">
+                    <h3
+                        th:text="${totalPajak != null ? 'Rp ' + #numbers.formatDecimal(totalPajak, 0, 'POINT', 0, 'COMMA') : 'Rp 0'}">
+                        Rp 0</h3>
+                    <p>Pajak Terhitung</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <span class="material-symbols-outlined">calendar_today</span>
+                <div class="stat-info">
+                    <h3>Desember</h3>
+                    <p>Periode Aktif</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="workflow-section">
+            <h2 class="section-title">Bagaimana Cara Kerja Pajakin?</h2>
+            <div class="workflow-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <span class="material-symbols-outlined">person_add</span>
+                    </div>
+                    <h4>1. Input Data</h4>
+                    <p>Lengkapi profil dan gaji pokok pegawai di menu Pegawai.</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-icon">
+                        <span class="material-symbols-outlined">functions</span>
+                    </div>
+                    <h4>2. Hitung Pajak</h4>
+                    <p>Proses PPh 21 dengan tarif progresif secara otomatis.</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="step">
+                    <div class="step-icon">
+                        <span class="material-symbols-outlined">summarize</span>
+                    </div>
+                    <h4>3. Lihat Laporan</h4>
+                    <p>Jurnal akuntansi otomatis terbentuk dan siap dilaporkan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-highlight">
+            <div class="highlight-content">
+                <span class="material-symbols-outlined">info</span>
+                <div class="text">
+                    <h4>Daftar Pajakin Yuk!!</h4>
+                    <p>Sistem ini sudah menyesuaikan dengan tarif terbaru Pasal 17 UU HPP untuk akurasi perhitungan
+                        Anda.</p>
+                </div>
+                <a th:href="@{/pegawai}" class="btn-primary">Mulai Sekarang</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Pajakin System. All Rights Reserved by neys.</p>
+            <p>Aplikasi Perhitungan PPh 21 Berdasarkan Ketentuan Perpajakan Indonesia.</p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/slider.js}"></script>
+    <script th:src="@{/js/pph21-modal.js}"></script>
+</body>
+
+</html>

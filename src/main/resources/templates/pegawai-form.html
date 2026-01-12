@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pegawai - Pajakin</title>
+    <link rel="stylesheet" th:href="@{/css/form-pegawai.css}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a th:href="@{/dashboard}">PAJAKIN</a>
+            </div>
+
+            <div class="nav-menu">
+                <a th:href="@{/dashboard}">
+                    <span class="material-symbols-outlined">home</span> Beranda
+                </a>
+                <a th:href="@{/pegawai}" class="active">
+                    <span class="material-symbols-outlined">groups</span> Pegawai
+                </a>
+                <a th:href="@{/laporan}">
+                    <span class="material-symbols-outlined">description</span> Laporan
+                </a>
+                <a href="javascript:void(0)" onclick="handleGlobalHitung()">
+                    <span class="material-symbols-outlined">calculate</span> Hitung Pajakin
+                </a>
+                <a th:href="@{/profile}">
+                    <span class="material-symbols-outlined">account_circle</span> Profil
+                </a>
+            </div>
+
+            <div class="nav-right">
+                <form class="search-form" th:action="@{/pegawai}" method="get">
+                    <input type="text" name="keyword" placeholder="Cari Pegawai...">
+                    <button type="submit">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+
+                <a th:href="@{/login}" class="btn-logout">
+                    <span class="material-symbols-outlined">logout</span> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <header class="form-header">
+                <span class="material-symbols-outlined">person_add</span>
+                <div>
+                    <h2>Profil & Penggajian</h2>
+                    <p>Lengkapi data di bawah. Sistem akan menghitung BPJS dan Pajak secara otomatis.</p>
+                </div>
+            </header>
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <form th:action="@{/pegawai/simpan}" th:object="${pegawai}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-grid">
+                    <fieldset>
+                        <legend>Data Identitas</legend>
+
+                        <div class="field-box">
+                            <label>Nama Lengkap</label>
+                            <input type="text" th:field="*{nama}" placeholder="Contoh: Ahmad Subarjo" required>
+                            <small class="error-text" th:if="${#fields.hasErrors('nama')}" th:errors="*{nama}"></small>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Nomor Pegawai</label>
+                            <input type="text" th:field="*{noPegawai}" placeholder="Masukkan Nomor Pegawai" required>
+                            <small class="error-text" th:if="${#fields.hasErrors('noPegawai')}"
+                                th:errors="*{noPegawai}"></small>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Status PTKP</label>
+                            <select th:field="*{masterPtkp}" id="ptkpSelect" required>
+                                <option value="">-- Pilih Status PTKP --</option>
+                                <option th:each="ptkp : ${listPtkp}" th:value="${ptkp.kodePtkp}"
+                                    th:text="${ptkp.kodePtkp} + ' - ' + ${ptkp.keterangan}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="field-box" id="inputIstriContainer">
+                            <label class="label-istri">Penghasilan Neto Istri (Setahun)</label>
+                            <input type="number" th:field="*{gajiIstri}" id="gajiIstri" step="0.01">
+                            <small class="info-text">Diisi jika penghasilan istri digabung (K/I) sesuai
+                                ketentuan.</small>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Memiliki NPWP?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" th:field="*{punyaNpwp}" th:value="true"> Ya</label>
+                                <label><input type="radio" th:field="*{punyaNpwp}" th:value="false"> Tidak</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Gaji & Komponen BPJS</legend>
+
+                        <div class="field-box">
+                            <label>Gaji Pokok (Bulanan)</label>
+                            <input type="number" th:field="*{gajiPokok}" step="0.01" required>
+                            <small class="error-text" th:if="${#fields.hasErrors('gajiPokok')}"
+                                th:errors="*{gajiPokok}"></small>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Tunjangan Tetap</label>
+                            <input type="number" th:field="*{tunjangan}" step="0.01">
+                        </div>
+
+                        <div class="field-box">
+                            <label>Kelompok Risiko JKK (Jaminan Kecelakaan Kerja)</label>
+                            <select th:field="*{kelompokJkk}">
+                                <option value="1">Kelompok I (0.24%) - Administrasi</option>
+                                <option value="2">Kelompok II (0.54%) - Industri Ringan</option>
+                                <option value="3">Kelompok III (0.89%) - Industri Sedang</option>
+                                <option value="4">Kelompok IV (1.27%) - Industri Berat</option>
+                                <option value="5">Kelompok V (1.74%) - Konstruksi/Tambang</option>
+                            </select>
+                        </div>
+
+                        <div class="field-box">
+                            <label>Iuran Pensiun Yang dibayar Pegawai</label>
+                            <input type="number" th:field="*{iuranPensiun}" step="0.01">
+                        </div>
+
+                        <div class="info-banner">
+                            <span class="material-symbols-outlined">auto_awesome</span>
+                            <p>Sistem akan otomatis menghitung <strong>JKK, JPK, JKM, JHT (2%),</strong> dan <strong>JP
+                                    (1%)</strong> berdasarkan gaji pokok yang Anda masukkan.</p>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">
+                        <span class="material-symbols-outlined">save</span> Simpan Data Pegawai
+                    </button>
+                    <a th:href="@{/pegawai}" class="btn-cancel">Batal</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer th:replace="~{dashboard :: footer}"></footer>
+    <script>
+        // 1. Ambil elemen yang dibutuhkan
+        const ptkpSelect = document.getElementById('ptkpSelect');
+        const inputIstriContainer = document.getElementById('inputIstriContainer');
+
+        // 2. Fungsi untuk mengecek status
+        function toggleInputIstri() {
+            const selectedValue = ptkpSelect.value;
+
+            // Logika: Munculkan hanya jika pilihan mengandung teks 'K/I/'
+            if (selectedValue && selectedValue.includes('K/I/')) {
+                inputIstriContainer.style.display = 'block';
+            } else {
+                inputIstriContainer.style.display = 'none';
+            }
+        }
+
+        // 3. Jalankan fungsi saat pilihan dropdown berubah
+        ptkpSelect.addEventListener('change', toggleInputIstri);
+
+        // 4. Jalankan fungsi saat halaman selesai dimuat (untuk mode Edit)
+        document.addEventListener('DOMContentLoaded', toggleInputIstri);
+    </script>
+    <script th:src="@{/js/pph21-modal.js}"></script>
+</body>
+
+</html>

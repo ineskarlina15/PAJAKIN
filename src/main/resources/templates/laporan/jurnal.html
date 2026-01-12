@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Jurnal Umum - Pajakin</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/jurnal.css}">
+    <link rel="stylesheet" th:href="@{/css/register-gaji.css}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a th:href="@{/dashboard}">PAJAKIN</a>
+            </div>
+            <div class="nav-menu">
+                <a th:href="@{/dashboard}">
+                    <span class="material-symbols-outlined">home</span> Beranda
+                </a>
+                <a th:href="@{/pegawai}">
+                    <span class="material-symbols-outlined">groups</span> Pegawai
+                </a>
+                <a th:href="@{/laporan}" class="active">
+                    <span class="material-symbols-outlined">description</span> Laporan
+                </a>
+                <a href="javascript:void(0)" onclick="handleGlobalHitung()">
+                    <span class="material-symbols-outlined">calculate</span> Hitung Pajakin
+                </a>
+                <a th:href="@{/profile}">
+                    <span class="material-symbols-outlined">account_circle</span> Profil
+                </a>
+            </div>
+            <div class="nav-right">
+                <form class="search-form" th:action="@{/pegawai}" method="get">
+                    <input type="text" name="keyword" placeholder="Cari Pegawai...">
+                    <button type="submit">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </form>
+                <a th:href="@{/login}" class="btn-logout">
+                    <span class="material-symbols-outlined">logout</span> Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="jurnal-main">
+        <nav class="laporan-tabs no-print">
+            <a th:href="@{/laporan/register-gaji}">Register Gaji</a>
+            <a th:href="@{/laporan/jurnal}" class="tab-active">Jurnal Umum</a>
+            <a th:href="@{/laporan/buku-besar}">Buku Besar</a>
+        </nav>
+
+        <section class="jurnal-header-section">
+            <section class="filter-section no-print">
+                <form th:action="@{/laporan/jurnal}" method="get" class="filter-form">
+                    <div class="filter-group">
+                        <label for="bulan">Bulan:</label>
+                        <select name="bulan" id="bulan">
+                            <option th:each="b : ${ {'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'} }"
+                                    th:value="${b}" th:text="${b}" th:selected="${b == bulanTerpilih}"></option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="tahun">Tahun:</label>
+                        <select name="tahun" id="tahun">
+                            <option th:each="t : ${ {2021, 2022, 2023, 2024, 2025, 2026} }" 
+                                    th:value="${t}" th:text="${t}" th:selected="${t == tahunTerpilih}"></option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-filter">
+                        <span class="material-symbols-outlined">filter_list</span> Tampilkan
+                    </button>
+                </form>
+            </section>
+            
+            <header class="header-content">
+                <h1>Laporan Jurnal Umum</h1>
+                <p th:text="${'Aktivitas Jurnal Periode ' + (bulanTerpilih ?: '') + ' ' + (tahunTerpilih ?: '')}"></p>
+            </header>
+
+            <aside class="action-group no-print">
+                <button class="btn-primary" onclick="window.print()">
+                    <span class="material-symbols-outlined">print</span> Cetak Jurnal
+                </button>
+            </aside>
+        </section>
+
+        <aside th:if="${successMsg}" class="alert-box">
+            <span class="material-symbols-outlined">check_circle</span>
+            <p th:text="${successMsg}"></p>
+        </aside>
+
+        <article class="jurnal-card table-responsive">
+            <table class="jurnal-table">
+                <thead>
+                    <tr>
+                        <th class="col-tgl">Tanggal</th>
+                        <th class="col-akun">Nama Akun</th>
+                        <th class="col-ref">Ref</th>
+                        <th class="col-debit text-right">Debit (Rp)</th>
+                        <th class="col-kredit text-right">Kredit (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="jurnal : ${listJurnal}">
+                        <td class="text-center" th:text="${#temporals.format(jurnal.tanggalJurnal, 'dd/MM/yyyy')}"></td>
+                        <td>
+                            <span th:text="${jurnal.namaAkun}"
+                                th:class="${jurnal.kredit > 0} ? 'akun-kredit' : 'akun-debit'"></span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge-ref" th:text="${jurnal.nomorReferensi}"></span>
+                        </td>
+                        <td class="text-right debit-val"
+                            th:text="${jurnal.debit > 0 ? #numbers.formatDecimal(jurnal.debit, 0, 'POINT', 0, 'COMMA') : '-'}">
+                        </td>
+                        <td class="text-right kredit-val"
+                            th:text="${jurnal.kredit > 0 ? #numbers.formatDecimal(jurnal.kredit, 0, 'POINT', 0, 'COMMA') : '-'}">
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(listJurnal)}">
+                        <td colspan="5" class="empty-row">
+                            <span class="material-symbols-outlined">analytics</span>
+                            <p>Belum ada aktivitas jurnal yang tercatat untuk periode ini.</p>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot th:if="${not #lists.isEmpty(listJurnal)}" class="footer-total">
+                    <tr th:with="totalDebit=${#aggregates.sum(listJurnal.![debit])}, totalKredit=${#aggregates.sum(listJurnal.![kredit])}">
+                        <td colspan="3" class="text-center"><strong>TOTAL</strong></td>
+                        <td class="text-right"><strong th:text="${#numbers.formatDecimal(totalDebit, 0, 'POINT', 0, 'COMMA')}"></strong></td>
+                        <td class="text-right"><strong th:text="${#numbers.formatDecimal(totalKredit, 0, 'POINT', 0, 'COMMA')}"></strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </article>
+    </main>
+
+    <footer th:replace="~{dashboard :: footer}"></footer>
+    
+    <script th:src="@{/js/pph21-modal.js}"></script>
+        <script th:src="@{/js/slider.js}"></script>
+
+</body>
+</html>

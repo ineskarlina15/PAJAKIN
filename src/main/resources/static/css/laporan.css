@@ -1,0 +1,548 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.jurnal-main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 100px);
+}
+
+/* ===== TABS NAVIGATION ===== */
+.laporan-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 25px;
+    background: #e9ecef;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.laporan-tabs a {
+    flex: 1;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #495057;
+    text-align: center;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.laporan-tabs a:hover {
+    background: #dee2e6;
+    color: #212529;
+}
+
+.laporan-tabs a.tab-active {
+    background: #0d6efd;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== HEADER SECTION ===== */
+.jurnal-header-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-content {
+    flex: 1;
+}
+
+.header-content h1 {
+    color: #212529;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.header-content p {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* ===== FILTER SECTION ===== */
+.filter-section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.filter-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-weight: 500;
+    color: #495057;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: white;
+    min-width: 200px;
+    font-size: 14px;
+    color: #495057;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-filter {
+    padding: 8px 20px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.btn-filter:hover {
+    background: #0b5ed7;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary {
+    padding: 10px 20px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: #157347;
+}
+
+/* ===== ACCOUNT INFO HEADER (Sesuai Screenshot) ===== */
+.account-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.info-left p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+}
+
+.info-left strong {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.info-right p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+    text-align: right;
+}
+
+.info-right strong {
+    color: #dc3545;
+    font-weight: 700;
+    background: #f8d7da;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid #f5c2c7;
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* ===== MAIN TABLE STYLES ===== */
+.jurnal-card {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.bb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 1000px;
+}
+
+/* ===== TABLE HEADER STYLES ===== */
+.bb-table thead {
+    background: #f8f9fa;
+}
+
+.bb-table thead tr:first-child {
+    background: #e9ecef;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.bb-table thead tr:first-child th {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    font-weight: 700;
+    color: #212529;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* SALDO Header Column */
+.bb-table thead tr:first-child th:nth-child(6) {
+    background: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+/* Second Header Row */
+.bb-table thead tr:nth-child(2) th {
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+    background: #f8f9fa;
+    font-size: 13px;
+}
+
+/* ===== COLUMN WIDTHS (Sesuai Screenshot) ===== */
+.bb-table th:nth-child(1), /* TANGGAL */
+.bb-table td:nth-child(1) {
+    width: 110px;
+    text-align: center;
+}
+
+.bb-table th:nth-child(2), /* KETERANGAN */
+.bb-table td:nth-child(2) {
+    min-width: 280px;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.bb-table th:nth-child(3), /* REF */
+.bb-table td:nth-child(3) {
+    width: 80px;
+    text-align: center;
+}
+
+.bb-table th:nth-child(4), /* DEBET */
+.bb-table td:nth-child(4) {
+    width: 140px;
+    text-align: right;
+    padding-right: 25px;
+}
+
+.bb-table th:nth-child(5), /* KREDIT */
+.bb-table td:nth-child(5) {
+    width: 140px;
+    text-align: right;
+    padding-right: 25px;
+}
+
+/* SALDO Columns - Lebih ke kanan seperti screenshot */
+.bb-table th:nth-child(6), /* SALDO DEBET */
+.bb-table td:nth-child(6) {
+    width: 150px;
+    text-align: right;
+    padding-right: 35px; /* Lebih ke kanan */
+}
+
+.bb-table th:nth-child(7), /* SALDO KREDIT */
+.bb-table td:nth-child(7) {
+    width: 150px;
+    text-align: right;
+    padding-right: 35px; /* Lebih ke kanan */
+}
+
+/* ===== TABLE BODY STYLES ===== */
+.bb-table tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    transition: background 0.2s ease;
+}
+
+.bb-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.bb-table td {
+    padding: 12px 8px;
+    border: 1px solid #dee2e6;
+    color: #212529;
+    vertical-align: top;
+}
+
+/* Alternating Row Colors */
+.bb-table tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.bb-table tbody tr:nth-child(even):hover {
+    background: #e9ecef;
+}
+
+/* ===== NUMBER FORMATTING ===== */
+.bb-table td.text-right {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+
+/* Saldo Column Colors */
+.bb-table td:nth-child(6) { /* SALDO DEBET */
+    color: #198754;
+    font-weight: 600;
+}
+
+.bb-table td:nth-child(7) { /* SALDO KREDIT */
+    color: #dc3545;
+    font-weight: 600;
+}
+
+/* Empty cells */
+.bb-table td.text-right:empty::before {
+    content: "-";
+    color: #6c757d;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.empty-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.empty-row .material-symbols-outlined {
+    font-size: 48px;
+    color: #adb5bd;
+}
+
+.empty-row p {
+    margin: 0;
+    font-size: 16px;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        font-size: 12px;
+    }
+    
+    .jurnal-main {
+        padding: 0;
+        margin: 0;
+        max-width: none;
+    }
+    
+    .jurnal-card {
+        border: 1px solid #000;
+        box-shadow: none;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+    }
+    
+    .bb-table {
+        font-size: 11px;
+        min-width: auto;
+    }
+    
+    .bb-table th,
+    .bb-table td {
+        padding: 6px 4px;
+        border: 1px solid #000;
+    }
+    
+    /* Pastikan padding kanan untuk kolom saldo */
+    .bb-table td:nth-child(6),
+    .bb-table td:nth-child(7) {
+        padding-right: 20px !important;
+    }
+    
+    .account-info-header {
+        border-bottom: 2px solid #000;
+    }
+    
+    .info-right strong {
+        background: transparent;
+        border: 1px solid #000;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+    .jurnal-header-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-group {
+        width: 100%;
+    }
+    
+    .filter-group select {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .btn-filter {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .action-group {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .jurnal-main {
+        padding: 15px;
+    }
+    
+    .account-info-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .info-right {
+        text-align: left;
+        align-self: flex-start;
+    }
+    
+    .table-responsive {
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+    }
+    
+    .laporan-tabs {
+        flex-direction: column;
+    }
+    
+    .laporan-tabs a {
+        padding: 10px;
+    }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-center {
+    text-align: center !important;
+}
+
+.text-right {
+    text-align: right !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+.sub-th {
+    font-weight: 500 !important;
+    font-size: 12px !important;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+.table-responsive::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

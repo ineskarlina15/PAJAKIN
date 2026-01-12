@@ -1,0 +1,403 @@
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: #f0f5ff;
+}
+
+/* Gambar sebagai latar belakang dengan efek blur */
+body > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    /* Efek blur pada gambar */
+    filter: brightness(0.7) blur(5px);
+    transform: scale(1.05);
+}
+
+/* Overlay gelap di atas gambar untuk kontras */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(26, 58, 143, 0.7), rgba(13, 110, 253, 0.7));
+    z-index: -1;
+}
+
+/* Container untuk form - DIKECILKAN */
+.auth-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 380px; /* Dikecilkan dari 450px */
+    text-align: center;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 20px;
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Animasi untuk container */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Judul REGISTER - DIKECILKAN */
+.auth-container h2 {
+    color: #1a3a8f;
+    margin-bottom: 20px; /* Dikecilkan dari 30px */
+    font-size: 26px; /* Dikecilkan dari 32px */
+    position: relative;
+    padding-bottom: 12px; /* Dikecilkan dari 15px */
+}
+
+.auth-container h2::before {
+    content: "person_add";
+    font-family: 'Material Symbols Outlined';
+    font-size: 26px; /* Dikecilkan dari 32px */
+    margin-right: 8px; /* Dikecilkan dari 10px */
+    vertical-align: middle;
+    color: #1a3a8f;
+}
+
+.auth-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px; /* Dikecilkan dari 80px */
+    height: 3px; /* Dikecilkan dari 4px */
+    background: linear-gradient(to right, #1a3a8f, #0d6efd);
+    border-radius: 2px;
+}
+
+/* Form styles */
+form {
+    margin-top: 5px; /* Dikecilkan dari 10px */
+}
+
+.form-group {
+    margin-bottom: 18px; /* Dikecilkan dari 25px */
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px; /* Dikecilkan dari 10px */
+    color: #333;
+    font-weight: 600;
+    font-size: 13px; /* Dikecilkan dari 14px */
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Dikecilkan dari 8px */
+}
+
+.form-group label::before {
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px; /* Dikecilkan dari 20px */
+    color: #1a3a8f;
+}
+
+/* Icon untuk username label */
+.form-group:nth-child(1) label::before {
+    content: "person";
+}
+
+/* Icon untuk password label */
+.form-group:nth-child(2) label::before {
+    content: "lock";
+}
+
+/* Input fields - DIKECILKAN */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 12px 12px 40px; /* Dikecilkan dari 16px */
+    border: 2px solid rgba(224, 224, 224, 0.8);
+    border-radius: 8px; /* Dikecilkan dari 10px */
+    font-size: 14px; /* Dikecilkan dari 16px */
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.9);
+    position: relative;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+    color: #999;
+    font-size: 14px; /* Dikecilkan */
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #0d6efd;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15); /* Dikecilkan dari 4px */
+}
+
+/* Posisi icon di dalam input menggunakan pseudo-element */
+.form-group {
+    position: relative;
+}
+
+/* Icon di dalam input field - DIKECILKAN */
+.form-group::after {
+    font-family: 'Material Symbols Outlined';
+    position: absolute;
+    left: 12px; /* Dikecilkan dari 16px */
+    top: 38px; /* Disesuaikan */
+    color: #666;
+    pointer-events: none;
+    font-size: 20px; /* Dikecilkan dari 22px */
+}
+
+/* Icon untuk username input */
+.form-group:nth-child(1)::after {
+    content: "person";
+}
+
+/* Icon untuk password input */
+.form-group:nth-child(2)::after {
+    content: "lock";
+}
+
+/* Error message styling - DIKECILKAN */
+.form-group p {
+    color: #d32f2f;
+    font-size: 12px; /* Dikecilkan dari 13px */
+    margin-top: 5px; /* Dikecilkan dari 8px */
+    padding: 6px 10px; /* Dikecilkan dari 8px 12px */
+    background-color: rgba(255, 235, 238, 0.9);
+    border-radius: 5px; /* Dikecilkan dari 6px */
+    border-left: 3px solid #f44336;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.form-group p::before {
+    content: "error";
+    font-family: 'Material Symbols Outlined';
+    font-size: 14px; /* Dikecilkan dari 16px */
+    margin-right: 5px; /* Dikecilkan dari 6px */
+    vertical-align: middle;
+}
+
+/* Tombol Daftar - DIKECILKAN */
+button[type="submit"] {
+    width: 100%;
+    padding: 12px; /* Dikecilkan dari 16px */
+    background: linear-gradient(135deg, #1a3a8f, #0d6efd);
+    color: white;
+    border: none;
+    border-radius: 8px; /* Dikecilkan dari 10px */
+    font-size: 15px; /* Dikecilkan dari 17px */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px; /* Dikecilkan dari 10px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Dikecilkan dari 10px */
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2); /* Dikecilkan dari 6px 20px */
+}
+
+button[type="submit"]::before {
+    content: "person_add";
+    font-family: 'Material Symbols Outlined';
+    font-size: 20px; /* Dikecilkan dari 22px */
+}
+
+/* Efek hover pada tombol */
+button[type="submit"]:hover {
+    transform: translateY(-2px); /* Dikecilkan dari -3px */
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3); /* Dikecilkan dari 10px 25px */
+    background: linear-gradient(135deg, #15317a, #0a58ca);
+}
+
+button[type="submit"]:active {
+    transform: translateY(-1px);
+}
+
+/* Link login - DIKECILKAN */
+.auth-container > p {
+    margin-top: 20px; /* Dikecilkan dari 30px */
+    color: #333;
+    font-size: 14px; /* Dikecilkan dari 15px */
+    font-weight: 500;
+}
+
+.auth-container > p a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px; /* Dikecilkan dari 6px */
+    position: relative;
+    font-size: 14px; /* Dikecilkan */
+}
+
+.auth-container > p a:hover {
+    color: #1a3a8f;
+}
+
+.auth-container > p a::after {
+    content: "login";
+    font-family: 'Material Symbols Outlined';
+    font-size: 16px; /* Dikecilkan dari 18px */
+    transition: transform 0.3s ease;
+}
+
+.auth-container > p a:hover::after {
+    transform: translateX(3px);
+}
+
+/* Tooltip untuk informasi password - DIKECILKAN */
+.form-group:nth-child(2)::before {
+    content: "Password minimal 6 karakter";
+    position: absolute;
+    bottom: -22px; /* Disesuaikan */
+    left: 0;
+    font-size: 11px; /* Dikecilkan dari 12px */
+    color: #666;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Responsive design untuk layar kecil */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 20px; /* Dikecilkan */
+        margin: 15px;
+        max-width: 320px; /* Lebih kecil di mobile */
+        backdrop-filter: blur(6px); /* Dikecilkan */
+    }
+    
+    .auth-container h2 {
+        font-size: 22px; /* Dikecilkan */
+        margin-bottom: 15px;
+    }
+    
+    .auth-container h2::before {
+        font-size: 22px; /* Dikecilkan */
+        margin-right: 6px;
+    }
+    
+    .auth-container h2::after {
+        width: 50px; /* Dikecilkan */
+        height: 2px; /* Dikecilkan */
+    }
+    
+    input[type="text"],
+    input[type="password"] {
+        padding: 10px 10px 10px 36px; /* Dikecilkan */
+        font-size: 13px; /* Dikecilkan */
+        border-radius: 6px; /* Dikecilkan */
+    }
+    
+    .form-group::after {
+        left: 10px; /* Dikecilkan */
+        top: 34px; /* Disesuaikan */
+        font-size: 18px; /* Dikecilkan */
+    }
+    
+    .form-group label {
+        font-size: 12px; /* Dikecilkan */
+        margin-bottom: 5px;
+    }
+    
+    .form-group label::before {
+        font-size: 16px; /* Dikecilkan */
+    }
+    
+    .form-group p {
+        font-size: 11px; /* Dikecilkan */
+        padding: 5px 8px; /* Dikecilkan */
+    }
+    
+    button[type="submit"] {
+        padding: 10px; /* Dikecilkan */
+        font-size: 14px; /* Dikecilkan */
+        border-radius: 6px; /* Dikecilkan */
+    }
+    
+    button[type="submit"]::before {
+        font-size: 18px; /* Dikecilkan */
+    }
+    
+    .auth-container > p {
+        margin-top: 15px; /* Dikecilkan */
+        font-size: 13px; /* Dikecilkan */
+    }
+    
+    .auth-container > p a {
+        font-size: 13px; /* Dikecilkan */
+    }
+    
+    .auth-container > p a::after {
+        font-size: 14px; /* Dikecilkan */
+    }
+    
+    /* Tooltip lebih kecil di mobile */
+    .form-group:nth-child(2)::before {
+        font-size: 10px; /* Dikecilkan */
+        bottom: -20px;
+    }
+    
+    /* Kurangi blur pada mobile untuk performa */
+    body > img {
+        filter: brightness(0.7) blur(3px);
+    }
+}
+
+/* Animasi untuk input focus */
+@keyframes inputFocus {
+    from {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.2);
+    }
+    to {
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    animation: inputFocus 0.3s ease-out;
+}

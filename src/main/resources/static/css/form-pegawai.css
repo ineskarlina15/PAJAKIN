@@ -1,0 +1,612 @@
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* HTML dan Body setup untuk sticky footer */
+html, body {
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f2f5 0%, #e3e7eb 100%);
+    min-height: 100vh;
+    font-size: 14px;
+    color: #333;
+    padding-top: 70px; /* Untuk kompensasi header fixed */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar - FIXED */
+.navbar {
+    background: linear-gradient(135deg, #1a3a8f 0%, #0a2980 100%);
+    color: white;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: fixed; /* DIUBAH menjadi fixed */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-logo a {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-menu a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-menu a.active {
+    background: rgba(13, 110, 253, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+.nav-menu a:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.material-symbols-outlined {
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+/* Search Form */
+.nav-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-form {
+    display: flex;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 5px;
+    transition: all 0.3s ease;
+}
+
+.search-form:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+}
+
+.search-form input {
+    background: transparent;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    width: 180px;
+    font-size: 14px;
+}
+
+.search-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.search-form input:focus {
+    outline: none;
+}
+
+.search-form button {
+    background: #0d6efd;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.search-form button:hover {
+    background: #0b5ed7;
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Logout Button */
+.btn-logout {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Container - FLEXIBLE UNTUK STICKY FOOTER */
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    flex: 1; /* Penting untuk sticky footer */
+}
+
+/* Form Card - Kompak */
+.form-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* Form Header */
+.form-header {
+    background: linear-gradient(135deg, #1a3a8f 0%, #0a2980 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-header .material-symbols-outlined {
+    font-size: 28px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.form-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.form-header p {
+    opacity: 0.9;
+    font-size: 13px;
+}
+
+/* Alert */
+.alert {
+    padding: 12px 15px;
+    margin: 0 20px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Fieldset */
+fieldset {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    background: #f9fafb;
+    transition: all 0.3s ease;
+}
+
+fieldset:hover {
+    border-color: #0d6efd;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+}
+
+legend {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a3a8f;
+    padding: 0 12px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Field Box */
+.field-box {
+    margin-bottom: 16px;
+}
+
+.field-box:last-child {
+    margin-bottom: 0;
+}
+
+.field-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #444;
+    font-size: 13px;
+}
+
+.field-box input[type="text"],
+.field-box input[type="number"],
+.field-box select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.field-box input[type="text"]:focus,
+.field-box input[type="number"]:focus,
+.field-box select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.field-box input::placeholder {
+    color: #999;
+}
+
+/* Radio Group */
+.radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-size: 14px;
+}
+
+.radio-group label:hover {
+    color: #0d6efd;
+}
+
+.radio-group input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #0d6efd;
+    cursor: pointer;
+}
+
+/* Info Banner */
+.info-banner {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.08) 0%, rgba(13, 110, 253, 0.05) 100%);
+    border-left: 3px solid #0d6efd;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.info-banner .material-symbols-outlined {
+    color: #0d6efd;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.info-banner p {
+    margin: 0;
+    font-size: 12px;
+    color: #0a2980;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.info-banner strong {
+    font-weight: 600;
+}
+
+/* Error Text */
+.error-text {
+    color: #dc3545;
+    font-size: 11px;
+    margin-top: 4px;
+    display: block;
+    font-weight: 500;
+}
+
+/* Form Actions */
+.form-actions {
+    padding: 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #1a3a8f 0%, #0d6efd 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.2);
+}
+
+.btn-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+    background: linear-gradient(135deg, #0a2980 0%, #0b5ed7 100%);
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
+}
+
+/* Footer - SELALU DI BAWAH */
+footer {
+    background: linear-gradient(135deg, #1a3a8f 0%, #0a2980 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto; /* Penting untuk sticky footer */
+    width: 100%;
+}
+
+.footer-content p {
+    margin: 6px 0;
+    transition: opacity 0.3s ease;
+}
+
+.footer-content:hover p {
+    opacity: 0.9;
+}
+
+.footer-content p:first-child {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.footer-content p:last-child {
+    font-size: 13px;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 8px auto;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    body {
+        padding-top: 65px;
+    }
+    
+    .navbar {
+        padding: 10px 20px;
+        position: fixed;
+    }
+    
+    .nav-menu {
+        gap: 10px;
+    }
+    
+    .nav-menu a {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .form-header {
+        padding: 15px;
+    }
+    
+    footer {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 120px; /* Header lebih tinggi di mobile */
+    }
+    
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+        position: fixed;
+    }
+    
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-right {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+    }
+    
+    .search-form {
+        width: 100%;
+        max-width: 350px;
+    }
+    
+    .search-form input {
+        width: 100%;
+    }
+    
+    .form-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .form-header h2 {
+        font-size: 18px;
+    }
+    
+    .form-header p {
+        font-size: 12px;
+    }
+    
+    fieldset {
+        padding: 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    .btn-save,
+    .btn-cancel {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    footer {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 130px; /* Header lebih tinggi di mobile kecil */
+    }
+    
+    .container {
+        padding: 12px;
+    }
+    
+    .form-grid {
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    fieldset {
+        padding: 12px;
+    }
+    
+    legend {
+        font-size: 15px;
+    }
+    
+    .field-box input[type="text"],
+    .field-box input[type="number"],
+    .field-box select {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    
+    .form-actions {
+        padding: 12px;
+    }
+    
+    footer {
+        padding: 12px;
+    }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1a3a8f 0%, #0d6efd 100%);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #0a2980 0%, #0b5ed7 100%);
+}
+
+/* Pastikan ID ini sama dengan yang ada di HTML */
+#inputIstriContainer {
+    display: none; /* Ini wajib agar tidak muncul saat halaman baru dibuka */
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #fff5f5; 
+    border-left: 4px solid #d32f2f;
+    border-radius: 4px;
+}

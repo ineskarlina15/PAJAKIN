@@ -1,0 +1,444 @@
+/* Reset dan Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    /* Warna Biru Pemerintah (sebelumnya) */
+    --primary: #1a3a8f;      /* Biru tua pemerintah */
+    --primary-light: #0d6efd; /* Biru terang */
+    --primary-dark: #0a2980;  /* Biru lebih gelap */
+    --secondary: #28a745;    /* Hijau untuk aksi */
+    --secondary-dark: #1e7e34; /* Hijau lebih gelap */
+    --dark: #212529;         /* Hitam soft */
+    --gray: #6c757d;         /* Abu-abu */
+    --gray-light: #adb5bd;   /* Abu-abu terang */
+    --light: #f8f9fa;        /* Abu-abu sangat terang */
+    --error: #dc3545;        /* Merah */
+    --error-light: #f8d7da;  /* Merah terang */
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--light);
+}
+
+/* Gambar sebagai latar belakang dengan efek blur */
+body > img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.7) blur(5px);
+    transform: scale(1.05);
+}
+
+/* Overlay dengan warna biru pemerintah */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(26, 58, 143, 0.85),  /* var(--primary) */
+        rgba(13, 110, 253, 0.85)); /* var(--primary-light) */
+    z-index: -1;
+}
+
+/* Container untuk form */
+.auth-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    margin: 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Judul LOGIN */
+.auth-container h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 26px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.auth-container h2::before {
+    content: "login";
+    font-family: 'Material Symbols Outlined';
+    font-size: 26px;
+    margin-right: 8px;
+    vertical-align: middle;
+    color: var(--primary);
+}
+
+.auth-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    border-radius: 2px;
+}
+
+/* Error message */
+.error-msg {
+    background-color: var(--error-light);
+    color: var(--error);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-left: 4px solid var(--error);
+}
+
+.error-msg::before {
+    content: "error";
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px;
+}
+
+/* Form styles */
+form {
+    margin-top: 5px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-group label::before {
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.form-group:nth-child(1) label::before {
+    content: "person";
+}
+
+.form-group:nth-child(2) label::before {
+    content: "lock";
+}
+
+/* Input fields */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 2px solid var(--gray-light);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+    position: relative;
+}
+
+input[type="text"]::placeholder,
+input[type="password"]::placeholder {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background-color: var(--white);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+}
+
+/* Posisi icon di dalam input */
+.form-group {
+    position: relative;
+}
+
+.form-group::after {
+    font-family: 'Material Symbols Outlined';
+    position: absolute;
+    left: 12px;
+    top: 38px;
+    color: var(--gray);
+    pointer-events: none;
+    font-size: 20px;
+}
+
+.form-group:nth-child(1)::after {
+    content: "person";
+}
+
+.form-group:nth-child(2)::after {
+    content: "lock";
+}
+
+/* Tombol submit */
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, var(--primary), var(--primary-light));
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+button[type="submit"]::before {
+    content: "login";
+    font-family: 'Material Symbols Outlined';
+    font-size: 20px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+    background: linear-gradient(to right, var(--primary-dark), #0b5ed7);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Link daftar */
+.auth-container > p {
+    margin-top: 20px;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.auth-container > p a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.auth-container > p a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.auth-container > p a::after {
+    content: "person_add";
+    font-family: 'Material Symbols Outlined';
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.auth-container > p a:hover::after {
+    transform: translateX(3px);
+}
+
+/* Opsi form login */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--dark);
+}
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-light);
+}
+
+.forgot-password {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    font-size: 13px;
+}
+
+.forgot-password:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 20px;
+        margin: 15px;
+        max-width: 320px;
+        backdrop-filter: blur(6px);
+    }
+    
+    .auth-container h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+    
+    .auth-container h2::before {
+        font-size: 22px;
+        margin-right: 6px;
+    }
+    
+    .auth-container h2::after {
+        width: 50px;
+        height: 2px;
+    }
+    
+    .error-msg {
+        padding: 8px 10px;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .error-msg::before {
+        font-size: 16px;
+    }
+    
+    input[type="text"],
+    input[type="password"] {
+        padding: 10px 10px 10px 36px;
+        font-size: 13px;
+        border-radius: 6px;
+    }
+    
+    .form-group::after {
+        left: 10px;
+        top: 34px;
+        font-size: 18px;
+    }
+    
+    .form-group label {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+    
+    .form-group label::before {
+        font-size: 16px;
+    }
+    
+    button[type="submit"] {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 6px;
+    }
+    
+    button[type="submit"]::before {
+        font-size: 18px;
+    }
+    
+    .auth-container > p {
+        margin-top: 15px;
+        font-size: 13px;
+    }
+    
+    .auth-container > p a {
+        font-size: 13px;
+    }
+    
+    .auth-container > p a::after {
+        font-size: 14px;
+    }
+    
+    .form-options {
+        font-size: 12px;
+        margin: 12px 0;
+    }
+    
+    .remember-me input {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .forgot-password {
+        font-size: 12px;
+    }
+    
+    body > img {
+        filter: brightness(0.7) blur(3px);
+    }
+}
+
+/* Animasi untuk input focus */
+@keyframes inputFocus {
+    from {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.2);
+    }
+    to {
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+    }
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    animation: inputFocus 0.3s ease-out;
+}
